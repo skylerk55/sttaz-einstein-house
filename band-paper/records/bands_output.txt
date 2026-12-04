@@ -1,0 +1,67 @@
+==============================================================================
+SANITY 1: flat limit, Problem A Floquet vs free spectrum
+  max rel. deviation = 0.000e+00   (bar 1e-08)  -> PASS
+==============================================================================
+SANITY 2: Problem A Floquet gaps vs Mathieu characteristic values
+  (m=1, K=2 -> q = eps/2;  a = w^2 - 1)
+  eps=0.05 q=0.025  gap1: Floquet 0.04999951  Mathieu 0.04999951  rel 1.33e-14 | gap2: Floquet 0.00031248  Mathieu 0.00031248  rel 5.68e-12  -> PASS
+  eps=0.10 q=0.050  gap1: Floquet 0.09999609  Mathieu 0.09999609  rel 2.22e-15 | gap2: Floquet 0.00124965  Mathieu 0.00124965  rel 3.55e-13  -> PASS
+  eps=0.30 q=0.150  gap1: Floquet 0.29989458  Mathieu 0.29989458  rel 1.04e-14 | gap2: Floquet 0.01122202  Mathieu 0.01122202  rel 4.75e-13  -> PASS
+==============================================================================
+RESULT A: 1+1 conformal ripple, m=1, K=2 (q = eps/2)
+  first gap (zone boundary) and second gap (zone centre) in w^2,
+  vs leading-order predictions gap1 = m^2 eps, gap2 = m^4 eps^2/(2 K^2)
+  eps= 0.01  gap1=0.010000 (pred 0.010000)   gap2=0.000012 (pred 0.000013)
+  eps= 0.03  gap1=0.030000 (pred 0.030000)   gap2=0.000112 (pred 0.000112)
+  eps= 0.10  gap1=0.099996 (pred 0.100000)   gap2=0.001250 (pred 0.001250)
+  eps= 0.20  gap1=0.199969 (pred 0.200000)   gap2=0.004994 (pred 0.005000)
+  eps= 0.40  gap1=0.399750 (pred 0.400000)   gap2=0.019912 (pred 0.020000)
+  eps= 0.70  gap1=0.698663 (pred 0.700000)   gap2=0.060439 (pred 0.061250)
+  fitted scaling: gap1 ~ eps^1.000   gap2 ~ eps^1.998
+==============================================================================
+RESULT A2: massless field, 1+1 conformal ripple (m=0 -> q=0 identically)
+  band edges w^2: band1 (0.0, 1.0), band2 (1.0, 4.0)  -> gaps: 0.00e+00 (exactly zero: conformal invariance)
+==============================================================================
+RESULT B: 3+1 minimal coupling (Schroedinger form), K=2
+  V(x) = Om^2 m^2 + Om''/Om ; small-eps Fourier amplitude of cos(Kx):
+  v1 = eps (m^2 - K^2/2)  ->  gap1(w^2) = |v1| = eps |m^2 - K^2/2|
+  m=0.0: eps= 0.01  gap1=0.020001 (pred 0.020000)
+  m=0.0: eps= 0.03  gap1=0.060016 (pred 0.060000)
+  m=0.0: eps= 0.10  gap1=0.200596 (pred 0.200000)
+  m=0.0: eps= 0.20  gap1=0.404824 (pred 0.400000)
+  m=0.0: eps= 0.40  gap1=0.840483 (pred 0.800000)
+  m=0.0: eps= 0.70  gap1=1.649956 (pred 1.400000)
+  m=0.0: fitted scaling gap1 ~ eps^1.029
+  m=1.0: eps= 0.01  gap1=0.010001 (pred 0.010000)
+  m=1.0: eps= 0.03  gap1=0.030022 (pred 0.030000)
+  m=1.0: eps= 0.10  gap1=0.100812 (pred 0.100000)
+  m=1.0: eps= 0.20  gap1=0.206588 (pred 0.200000)
+  m=1.0: eps= 0.40  gap1=0.455796 (pred 0.400000)
+  m=1.0: eps= 0.70  gap1=1.055812 (pred 0.700000)
+  m=1.0: fitted scaling gap1 ~ eps^1.074
+==============================================================================
+RESULT B2: cancellation point of Problem B at K^2 = 2 m^2 (K=sqrt2, m=1)
+  eps=0.1: gap1 = 0.000503  (leading order cancels; compare off-point K=2 gap1 above)
+  eps=0.3: gap1 = 0.014137  (leading order cancels; compare off-point K=2 gap1 above)
+==============================================================================
+RESULT C: 1+1 lapse ripple cross-check, m=1, K=2
+  eps=0.1: w^2 at k=K/2: 1.943460, 2.043378  -> gap1 ~ 0.099917   (k=0 lowest: 0.996240)
+  eps=0.3: w^2 at k=K/2: 1.790557, 2.088218  -> gap1 ~ 0.297660   (k=0 lowest: 0.965416)
+==============================================================================
+RESULT D: low-k dispersion of Problem B, m=0, K=2
+  fit lowest band w^2 = A k^2 + B k^4 / K^2 for k/K in [0.004, 0.05]
+  E_QG,2 = K sqrt(2A/(3|B|))  (group-velocity quadratic coefficient)
+  eps=0.05: A=0.99874927 (c^2 shift -1.251e-03)  B=-0.00506  E_QG,2/K = 11.5
+  eps=0.10: A=0.99498764 (c^2 shift -5.012e-03)  B=-0.02020  E_QG,2/K = 5.7
+  eps=0.30: A=0.95394084 (c^2 shift -4.606e-02)  B=-0.17620  E_QG,2/K = 1.9
+  eps=0.60: A=0.80000427 (c^2 shift -2.000e-01)  B=-0.61825  E_QG,2/K = 0.9
+==============================================================================
+RESULT E: where the first gap sits, vs texture wavelength
+  gap centre w_c = sqrt(m^2 + (K/2)^2);  K = 2 pi / lambda.
+  1+1 conformal gap width (w^2) = m^2 eps exactly at leading order;
+  3+1 massless gap width (w^2) ~ eps K^2 / 2 at leading order.
+  lambda=Planck length  K=7.672e+19 GeV   first-gap centre: m=0: 3.836e+19 GeV | electron-mass field: 3.836e+19 GeV
+  lambda=1e-27 m        K=1.240e+12 GeV   first-gap centre: m=0: 6.199e+11 GeV | electron-mass field: 6.199e+11 GeV
+  lambda=1e-18 m        K=1.240e+03 GeV   first-gap centre: m=0: 6.199e+02 GeV | electron-mass field: 6.199e+02 GeV
+  lambda=1 fm           K=1.240e+00 GeV   first-gap centre: m=0: 6.199e-01 GeV | electron-mass field: 6.199e-01 GeV
+  lambda=1 pm           K=1.240e-03 GeV   first-gap centre: m=0: 6.199e-04 GeV | electron-mass field: 8.034e-04 GeV

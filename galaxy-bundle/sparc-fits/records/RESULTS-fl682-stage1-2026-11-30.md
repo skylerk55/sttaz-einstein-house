@@ -1,0 +1,28 @@
+# RESULTS — FL-682 STAGE 1 (Gate 4): CAN HIS MEMBERS BE THE STUFF OF A HALO? — STILL ARM JUDGED
+
+**Filed:** Nov 30, 2026 (evening). **Design:** `DESIGN-fl682-gate4-formation-2026-11-30.md` (frozen before build). **Judged from the run's own files:** `fl682-build/fl682_scan.json` + `fl682-build/judge_results.json` (judge.py applies the frozen §6 grammar; competitor medians imported from the judged FL-679 scan). **Composition judged: STILL arm only** — SPINNING/MIX arms remain gated on a judged Gate-2 member relation (design §4/§5.3) and were not run. Per-geometry landings (each geometry lands separately, per the design):
+
+## SPH (spherical cored arrangement) — **PASS** (all four arms PASS)
+
+Primary arm: his median reduced χ² **0.3919** vs NFW 0.6906 (beats it by 43%; clause i bar ≥20%) and Burkert 0.3919 (ratio 1.000000; clause ii ≤ 1.10); **88.4%** of galaxies at χ²_red ≤ 2 (bar ≥ 60%); **98.6%** of fitted arrangements inside the sanity window (bar ≥ 50%); fit failures 0. **Member-feasibility window: μ ∈ [3.16×10⁻²⁰, 1.0×10⁻¹⁴] eV** — at every μ in that window, ≥ 50% of galaxies simultaneously satisfy the population clause (N ≥ 10³), the packing clause (peak arrangement density ≤ member mean density, FL-666 cap logic), and the grain clause (R_m ≤ 0.1·R_a). C₀-band robustness: no window flip.
+
+**What this PASS does and does not say — stated plainly:** the SPH arrangement's enclosed-mass shape IS the Burkert functional form, so the fit-quality clauses were never in doubt (the median equals Burkert's by construction). The item's actual content is the feasibility window: **a spherical, cored population made of his judged dilute members is not excluded by SPARC plus his members' own physics, at one shared mass anywhere in a ~5.5-dex window.** That is a necessary condition for Gate 4, passed. It is not a formation result (Stage 2, gated), not an anchor (Gate 3's act; the window is recorded as a Stage-1 window), and not a candidacy promotion (Gates 1 and 3 stand; candidacy UNDECIDED).
+
+**P-11, reported with margins:** the feasible window OVERLAPS the SMBH-class superradiance band (10⁻¹⁹–10⁻¹⁶ eV) in its middle. Clause (ix) passes because the window is not entirely inside the band — feasible mass exists below it ([3.16×10⁻²⁰, 10⁻¹⁹) eV) and above it ((10⁻¹⁶, 10⁻¹⁴] eV) — but the overlapped middle of the window is excluded territory and is named as such. The window's low edge is set by the population clause (member mass at the deepest dilute rung); its high edge is the scan boundary, not a measured closure.
+
+## RING (toroidal band arrangement — Skyler's named candidate geometry) — **FAIL** (all four arms FAIL)
+
+Primary arm: median reduced χ² **2.3796** vs NFW 0.6906 / Burkert 0.3919 — clause (i) fails (does not beat NFW), clause (ii) fails at **6.07×** Burkert's median (bar ≤ 1.10), clause (iii) fails (**42.2%** of galaxies at χ²_red ≤ 2 vs bar ≥ 60%). The member-feasibility window was non-empty ([1.0×10⁻²⁰, 1.0×10⁻¹⁴] eV) — **the members could constitute a ring; the ring's shape is what the rotation curves reject.** This is the population-level echo of FL-678 (single torus lump, dead at pricing): a toroidal mass distribution, lump or population, puts its mass in a band and the curves punish exactly that. The toroidal-arrangement geometry is closed at Stage-1 pricing. It does not close Gate 4 (SPH passed; DISK split; formation untested; spinning/mixture arms still gated) — and per Skyler's own instruction the shapes were kept open precisely so this could be learned.
+
+## DISK (flattened arrangement) — **CAN'T-SEPARATE (convention-split)**
+
+Arm classes: PASS / PASS / FAIL / FAIL — the landing flips with the baryon convention (fitted-Υ arms pass, fixed-Υ arms fail; primary arm: median 0.3858, 87.1% at χ²_red ≤ 2, feasibility window non-empty). Under the frozen grammar an arm-class disagreement is CAN'T-SEPARATE, with the split itself reported as the finding: the flattened arrangement's viability is convention-sensitive in a way the spherical arrangement's is not.
+
+## Verdict (programme grammar)
+
+**FL-682 Stage 1 (STILL arm): SPH PASS (feasibility window μ ∈ [3.16×10⁻²⁰, 1.0×10⁻¹⁴] eV, P-11 overlap named) · RING FAIL (shape rejected at pricing, all arms) · DISK CAN'T-SEPARATE (convention-split).** Stage 2 (formation dynamics) is licensed for the SPH geometry's still arm by the design's gate; it is not built by this filing. SPINNING/MIX arms remain gated on Gate 2. No anchor frozen; Gate 3 remains OPEN (FL-680's freeze criterion consumes this window as an input when Gate 1 and Gate 4 complete).
+
+## IMPLICATION (separate from the verdict — public literature only, never merged into it)
+
+- The pattern — an extended, cored, roughly spherical distribution passes while a banded/toroidal one fails on curve shape — is the same shape-discrimination the published halo-fitting literature exercises: cored extended profiles (Burkert class) are the standard SPARC survivors, and no ring-banded halo shape is a published fit contender. His members passing as the substance of the standard shape means the population idea inherits the published form's strengths AND its non-distinctiveness: at Stage-1 level the population is indistinguishable from ordinary cored dark matter, which is precisely why the path's deciding gates are formation (Stage 2) and lifetime (Gate 1), not curve shape.
+- The feasible window's position (extending to very small member masses, 10⁻¹⁴ eV and beyond the scan edge) is the usual ultralight-population regime in print, where the "members" are effectively a smooth field with grain-scale structure far below galactic resolution — consistent with the grain clause passing trivially at the window's high end.

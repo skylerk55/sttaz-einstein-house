@@ -2,6 +2,15 @@
 
 **Author:** Skyler Ian Karash Krieger (ORCID 0009-0008-5886-9872)
 
+> **Dark-matter candidacy fence (standing, Dec 3, 2026):**
+> Dark-matter candidacy is **UNDECIDED**. The lifetime test
+> (FL-671) is still running. No physical mass scale has been
+> frozen. The field is a member of the published Q-ball /
+> solitonic boson star family. Nothing in this repository
+> presents the field as established dark matter; measurement
+> results are stated exactly as their papers state them, with
+> their papers' own fences intact.
+
 This repository holds the producing code and the design/results
 records for the papers that solve the sextic scalar field inside
 Einstein's equations, plus the spectral-band paper. Each folder is

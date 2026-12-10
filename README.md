@@ -20,10 +20,10 @@ recorded on the design/results faces.
 
 | Folder | Paper | DOI |
 |---|---|---|
-| `band-paper/` | Spectral Bands of a Scalar Field on a Periodically Rippled Spacetime, and an Observational Bound on the Ripple Scale | [10.5281/zenodo.24569096](https://doi.org/10.5281/zenodo.24569096) |
-| `conversion/` | Conversion of a Sextic-Potential Complex Scalar Field into Einstein's Equations: Anchored Solutions, Benchmark Results, and Judged Follow-On Tests | [10.5281/zenodo.24692910](https://doi.org/10.5281/zenodo.24692910) |
-| `mass-defect/` | A Signed Mass Defect for Matter Hosting a Density-Coupled Scalar Level in Einstein's Equations: a Fenced, Testable Prediction | [10.5281/zenodo.24798426](https://doi.org/10.5281/zenodo.24798426) |
-| `galaxy-bundle/` | A Sextic Scalar Family in Einstein's Equations, Measured Against 147 SPARC Galaxies: a Dilute Branch with its Mass–Radius Constant, a Spherical Cored-Halo Feasibility Window, and the Failure of the Single-Lump Halo | [10.5281/zenodo.24798464](https://doi.org/10.5281/zenodo.24798464) |
+| `band-paper/` | Spectral Bands of a Scalar Field on a Periodically Rippled Spacetime, and an Observational Bound on the Ripple Scale | [10.5281/zenodo.24568966](https://doi.org/10.5281/zenodo.24568966) |
+| `conversion/` | Conversion of a Sextic-Potential Complex Scalar Field into Einstein's Equations: Anchored Solutions, Benchmark Results, and Judged Follow-On Tests | [10.5281/zenodo.24692909](https://doi.org/10.5281/zenodo.24692909) |
+| `mass-defect/` | A Signed Mass Defect for Matter Hosting a Density-Coupled Scalar Level in Einstein's Equations: a Fenced, Testable Prediction | [10.5281/zenodo.24798425](https://doi.org/10.5281/zenodo.24798425) |
+| `galaxy-bundle/` | A Sextic Scalar Family in Einstein's Equations, Measured Against 147 SPARC Galaxies: a Dilute Branch with its Mass–Radius Constant, a Spherical Cored-Halo Feasibility Window, and the Failure of the Single-Lump Halo | [10.5281/zenodo.24798463](https://doi.org/10.5281/zenodo.24798463) |
 
 Layout notes:
 

@@ -1,0 +1,132 @@
+{
+ "G": 0.0056214,
+ "n": 1,
+ "w": 0.85,
+ "note": "measurements + priced bands only; no verdicts",
+ "grids": {
+  "fine": {
+   "Q": 175.99414067008306,
+   "J_vol": 175.99414067008306,
+   "J_asym": 124.7401847743614,
+   "J_asym_scatter": 17.300609019084785,
+   "M_ADM_fit": 0.8092119649796364,
+   "M_F1": 0.7993663762612109,
+   "M_F2": 0.8075539539263411,
+   "M_MS_plateau": 0.9463100066028443,
+   "max_2m_over_r_eq": 0.3120791147976691,
+   "maxPDE_weighted": 0.00021194325437241864,
+   "B6_stat_vol": 0.0,
+   "B6_stat_asym": 0.2912253538701714,
+   "ergoregion_any_gtt_pos": false,
+   "ergoregion_max_gtt": -0.5533286170640884,
+   "ergoregion_n_nodes": 0,
+   "Q_from_jt": 175.99414067008306,
+   "Q_validation_rel": 0.0,
+   "J_from_njt": 175.99414067008306,
+   "J_validation_rel": 0.0,
+   "support": {
+    "0.001": {
+     "n_nodes": 1359,
+     "max_s": 0.0012358943168300903,
+     "margin": -0.0012358943168300903,
+     "all_timelike": false
+    },
+    "0.01": {
+     "n_nodes": 966,
+     "max_s": 0.0012358943168300903,
+     "margin": -0.0012358943168300903,
+     "all_timelike": false
+    },
+    "0.1": {
+     "n_nodes": 482,
+     "max_s": 0.0005879842930380103,
+     "margin": -0.0005879842930380103,
+     "all_timelike": false
+    }
+   },
+   "conservation_max_abs_div_support": 0.0,
+   "conservation_max_abs_div_all": 0.0,
+   "PH_peak": 0.5192824012305839,
+   "source_file": "spin_sol_gb85_x3_CONVERGED.npz",
+   "grid": [
+    104,
+    41
+   ]
+  },
+  "base": {
+   "Q": 176.83733445904628,
+   "J_vol": 176.83733445904628,
+   "J_asym": 124.92691668902715,
+   "J_asym_scatter": 16.706550794478677,
+   "M_ADM_fit": 0.740424756110576,
+   "M_F1": 0.7272636248488806,
+   "M_F2": 0.7398568146949634,
+   "M_MS_plateau": 0.9332048235560695,
+   "max_2m_over_r_eq": 0.3051282409060007,
+   "maxPDE_weighted": 0.00484346203377917,
+   "B6_stat_vol": 0.0,
+   "B6_stat_asym": 0.2935489721602937,
+   "ergoregion_any_gtt_pos": false,
+   "ergoregion_max_gtt": -0.5536266948022192,
+   "ergoregion_n_nodes": 0,
+   "Q_from_jt": 176.83733445904628,
+   "Q_validation_rel": 0.0,
+   "J_from_njt": 176.83733445904628,
+   "J_validation_rel": 0.0,
+   "support": {
+    "0.001": {
+     "n_nodes": 661,
+     "max_s": 0.0012245056138643468,
+     "margin": -0.0012245056138643468,
+     "all_timelike": false
+    },
+    "0.01": {
+     "n_nodes": 466,
+     "max_s": 0.0012245056138643468,
+     "margin": -0.0012245056138643468,
+     "all_timelike": false
+    },
+    "0.1": {
+     "n_nodes": 233,
+     "max_s": 0.0008306095359994895,
+     "margin": -0.0008306095359994895,
+     "all_timelike": false
+    }
+   },
+   "conservation_max_abs_div_support": 0.0,
+   "conservation_max_abs_div_all": 0.0,
+   "PH_peak": 0.5240195204589853,
+   "source_file": "spin_sol_gb85_x3_base.npz",
+   "grid": [
+    72,
+    29
+   ]
+  }
+ },
+ "current_validation_pass": true,
+ "status": "OK",
+ "B6_pricing": {
+  "J_over_Q_estimates": {
+   "fine_vol": 1.0,
+   "fine_asym": 0.7087746461298287,
+   "base_vol": 1.0,
+   "base_asym": 0.7064510278397063
+  },
+  "extraction_disagreement_fine": 0.2912253538701714,
+  "extraction_disagreement_base": 0.2935489721602937,
+  "sigma_JQ": 0.16881247258133827,
+  "band_5sigma": 0.8440623629066913,
+  "control_term": null,
+  "control_term_note": "no control term exists for the spinning pipeline in this pass; band = 5*sigma_JQ alone, labelled as such",
+  "band": 0.8440623629066913
+ },
+ "timelike_pricing": {
+  "statistic": "margin = -max(s over support, PH^2 >= 0.01 max)",
+  "margin_fine": -0.0012358943168300903,
+  "margin_base": -0.0012245056138643468,
+  "sigma_from_pair_scatter": 5.694351482871769e-06,
+  "ratio_margin_over_5sigma": -43.407728537571955,
+  "sigma_zero_note": null
+ },
+ "current_file": "spin_sol_gb85_x_current.npz"
+}

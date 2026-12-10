@@ -1,0 +1,50 @@
+{
+ "deriv_check": {
+  "max_Dx_err_even": 0.001983067405069594,
+  "max_Dxx_err_even": 0.3440384486913626,
+  "equator_Dx_err": 4.790831671701301e-05,
+  "equator_Dxx_err": 0.001296247704497766,
+  "axis_Dx_err": 0.0006857495194427798,
+  "axis_Dxx_err": 0.3440384486913626,
+  "quad_Dx_err": 0.34837371305131026,
+  "quad_Dxx_err": 19.281141015736104,
+  "nonparity_equator_Dx_err": 0.49748061136657196
+ },
+ "gb4": {
+  "before": {
+   "weighted_maxPDE": 0.004973142534879185,
+   "f2_axis_col_max": 0.041393389801273286,
+   "f1eqf2_bc_max": 0.0020919464626141804
+  },
+  "after": {
+   "weighted_maxPDE": 24.77299094777685,
+   "f2_axis_col_max": 0.03884628799510582,
+   "f1eqf2_bc_max": 0.001952898255087182
+  },
+  "drop_factor": 1.06556873095541
+ },
+ "flat": {
+  "before": {
+   "weighted_maxPDE": 0.006276356623816106,
+   "f2_axis_col_max": 0.006455876790920574,
+   "f1eqf2_bc_max": 0.0028756004118160846
+  },
+  "after": {
+   "weighted_maxPDE": 25.221613754470045,
+   "f2_axis_col_max": 0.007355021167138142,
+   "f1eqf2_bc_max": 0.0032586678826881047
+  },
+  "drop_factor": 0.8777509464915072
+ },
+ "jacobian_fd": {
+  "eps1e-06": 3.780177117660263e-10,
+  "eps1e-07": 2.6735185861214984e-09
+ },
+ "ghost_decision": "GHOST SUSPECT on graded nodes -- inspect before use",
+ "verdict": {
+  "gb4_drop": 1.06556873095541,
+  "flat_drop": 0.8777509464915072,
+  "rule": "gb4 axis-col drop >= 3x (raw; flat control reported for discounting)",
+  "proven": false
+ }
+}

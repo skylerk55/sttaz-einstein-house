@@ -107,3 +107,10 @@ cloud-key patterns on 2026-12-03: **no hits**.
 
 ## GitHub layout note (added at push, Dec 3, 2026)
 On GitHub, this folder carries the FL-630/FL-631 conversion code only. The conversion record's judged follow-on code lives with the papers that published it: FL-675/FL-676 code in `../mass-defect/`, FL-668-S code in `../galaxy-bundle/dilute-branch/`, FL-679 code in `../galaxy-bundle/whole-halo/`. The follow-on design/results faces remain in this folder's `records/`, as they are part of this paper's record.
+
+## Addition (Dec 10, 2026) — the spinning solver
+
+The `spinning-solver/` subfolder holds the Door-2 SolverX3 lineage that produced
+this paper's converted spinning member (verdict VB-R380): solver, drivers, gate
+and reads scripts and results, the converged member file, and the diagnosis
+records for the earlier generations. See `spinning-solver/README.md`.

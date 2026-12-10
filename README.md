@@ -45,3 +45,10 @@ Layout notes:
 
 Companion repositories: `sttaz-qball-binding` (the November 4, 2026
 papers) and `sttaz-nov21-notes` (the November 21, 2026 notes).
+
+**Dec 10, 2026 addition:** the conversion paper's spinning solver (Door-2 SolverX3,
+verdict VB-R380) is now included under `conversion/spinning-solver/` — see its README.
+Code for the eight papers deposited Dec 6, 2026 lives in
+[sttaz-dec06-papers](https://github.com/skylerk55/sttaz-dec06-papers), and for the
+eight deposited Dec 10, 2026 in
+[sttaz-dec10-papers](https://github.com/skylerk55/sttaz-dec10-papers).

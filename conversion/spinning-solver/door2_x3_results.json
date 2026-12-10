@@ -1,0 +1,362 @@
+{
+ "chain": "door2_x3_licence",
+ "G_B": 0.0056214,
+ "w": 0.85,
+ "n": 1,
+ "fine_grid": "104x41 graded exponent 1.5",
+ "started": "2026-12-03 12:05:10",
+ "step1_pregate": {
+  "status": "PASS",
+  "grid": [
+   72,
+   29
+  ],
+  "residuals": {
+   "E00": {
+    "body": 0.014477867758800894,
+    "all": NaN
+   },
+   "E03": {
+    "body": 0.0,
+    "all": 0.0
+   },
+   "E11": {
+    "body": 0.014098698155716847,
+    "all": NaN
+   },
+   "E12": {
+    "body": 1.5388013784117698e-14,
+    "all": NaN
+   },
+   "E21": {
+    "body": 1.2227398643194578e-14,
+    "all": NaN
+   },
+   "E22": {
+    "body": 0.01358282522105793,
+    "all": NaN
+   },
+   "E30": {
+    "body": 0.0,
+    "all": NaN
+   },
+   "E33": {
+    "body": 0.013582825221207953,
+    "all": NaN
+   },
+   "KG": {
+    "body": 0.03356218609350573,
+    "all": NaN
+   }
+  },
+  "o1_components": {}
+ },
+ "status": "BLOCKED",
+ "step2_gate": {
+  "status": "PASS",
+  "rc": 0,
+  "verdict": {
+   "A": {
+    "w": {
+     "base": 0.7424664259560741,
+     "fine": 0.743425625178416,
+     "judged": 0.747477,
+     "sigma_pair": 0.001291075245485744,
+     "band": 0.02,
+     "dev": 0.005420066198135741,
+     "pass_": true
+    },
+    "M_MS_plateau": {
+     "base": 0.47833033323214846,
+     "fine": 0.478536015820627,
+     "judged": 0.478327,
+     "sigma_pair": 0.0004299087091570072,
+     "band": 0.02,
+     "dev": 0.00043697265809161906,
+     "pass_": true
+    },
+    "R99": {
+     "base": 5.190218018515728,
+     "fine": 4.921463406174933,
+     "judged": 5.151422716415329,
+     "sigma_pair": 0.053157254674687716,
+     "band": 0.2657862733734386,
+     "dev": 0.04463996121064117,
+     "pass_": true
+    },
+    "Q": {
+     "base": 55.1592911664561,
+     "fine": 55.603667975438356,
+     "judged": 55.5855,
+     "sigma_pair": 0.008023924467618824,
+     "band": 0.040119622338094116,
+     "dev": 0.00032684738714866925,
+     "pass_": true
+    }
+   },
+   "B": {
+    "w": {
+     "base": 0.7705037565589116,
+     "fine": 0.7707865708564818,
+     "judged": 0.7731199,
+     "sigma_pair": 0.0003669838090069905,
+     "band": 0.02,
+     "dev": 0.0030180689224506277,
+     "pass_": true
+    },
+    "M_MS_plateau": {
+     "base": 0.4412278123047914,
+     "fine": 0.44142101659028166,
+     "judged": 0.441225,
+     "sigma_pair": 0.00043778290791390725,
+     "band": 0.02,
+     "dev": 0.0004442554032107835,
+     "pass_": true
+    },
+    "R99": {
+     "base": 5.863905037242535,
+     "fine": 5.582452241250581,
+     "judged": 5.711405225557362,
+     "sigma_pair": 0.049177705910121036,
+     "band": 0.2458885295506052,
+     "dev": 0.02257815357414019,
+     "pass_": true
+    },
+    "Q": {
+     "base": 82.95610468908475,
+     "fine": 83.34063257581477,
+     "judged": 83.312,
+     "sigma_pair": 0.004624599292257735,
+     "band": 0.023122996461288674,
+     "dev": 0.00034367889157346245,
+     "pass_": true
+    }
+   },
+   "GATE": "PASS"
+  },
+  "cells": {
+   "A/base": {
+    "anchor": "A",
+    "grid": "base",
+    "nr": 72,
+    "nx": 29,
+    "w": 0.7424664259560741,
+    "M_ADM": 0.48404433059175833,
+    "M_F1": 0.48404789215748184,
+    "M_F2": 0.48404785493253016,
+    "M_MS_plateau": 0.47833033323214846,
+    "R99": 5.190218018515728,
+    "Q": 55.1592911664561,
+    "J_vol": 0.0,
+    "J_asym": 0.0,
+    "max_compact": 0.6248163169005518,
+    "newton": {
+     "converged": false,
+     "final_maxPDE_weighted": 0.008181773415538704,
+     "final_maxPDE_unweighted": 0.016546627171770547
+    }
+   },
+   "A/fine": {
+    "anchor": "A",
+    "grid": "fine",
+    "nr": 104,
+    "nx": 41,
+    "w": 0.743425625178416,
+    "M_ADM": 0.4839912087661559,
+    "M_F1": 0.4839805839075328,
+    "M_F2": 0.4839797393095851,
+    "M_MS_plateau": 0.478536015820627,
+    "R99": 4.921463406174933,
+    "Q": 55.603667975438356,
+    "J_vol": 0.0,
+    "J_asym": 0.0,
+    "max_compact": 0.6483598815264056,
+    "newton": {
+     "converged": false,
+     "final_maxPDE_weighted": 0.006973062461488318,
+     "final_maxPDE_unweighted": 0.0667630936720131
+    }
+   },
+   "B/base": {
+    "anchor": "B",
+    "grid": "base",
+    "nr": 72,
+    "nx": 29,
+    "w": 0.7705037565589116,
+    "M_ADM": 0.44609852939943817,
+    "M_F1": 0.4460925055178941,
+    "M_F2": 0.44609332995434303,
+    "M_MS_plateau": 0.4412278123047914,
+    "R99": 5.863905037242535,
+    "Q": 82.95610468908475,
+    "J_vol": 0.0,
+    "J_asym": 0.0,
+    "max_compact": 0.7305668782462955,
+    "newton": {
+     "converged": false,
+     "final_maxPDE_weighted": 0.0034702858140586044,
+     "final_maxPDE_unweighted": 0.00672362392776468
+    }
+   },
+   "B/fine": {
+    "anchor": "B",
+    "grid": "fine",
+    "nr": 104,
+    "nx": 41,
+    "w": 0.7707865708564818,
+    "M_ADM": 0.4459992144516585,
+    "M_F1": 0.44607121127504545,
+    "M_F2": 0.44607279538997513,
+    "M_MS_plateau": 0.44142101659028166,
+    "R99": 5.582452241250581,
+    "Q": 83.34063257581477,
+    "J_vol": 0.0,
+    "J_asym": 0.0,
+    "max_compact": 0.7494958073284775,
+    "newton": {
+     "converged": false,
+     "final_maxPDE_weighted": 0.00487063047731353,
+     "final_maxPDE_unweighted": 0.04885853339387268
+    }
+   }
+  }
+ },
+ "step3_flat": {
+  "status": "PASS",
+  "grid": "fine 104x41 graded",
+  "G": 0.0,
+  "w": 0.85,
+  "initial_maxPDE_weighted": 2.6238765242564317,
+  "final_maxPDE_weighted": 0.0009875717213742353,
+  "flag_1e_4_met": false,
+  "x2_floor_reference": 0.0062764,
+  "method_trace": [
+   [
+    "start",
+    2.6238765242564317
+   ],
+   [
+    "lm",
+    0.004781605808591947
+   ],
+   [
+    "krylov",
+    0.0009875717213742353
+   ],
+   [
+    "newton",
+    0.0009875717213742353
+   ]
+  ],
+  "Q": 996.0189641039883,
+  "J_vol": 996.0189641039883,
+  "Q_target": 996.75,
+  "dev_Q": 0.0007334195094172962,
+  "dev_J_over_Q": 0.0,
+  "identity_band": 0.02,
+  "pre_polish_Q": 996.0519875855782,
+  "pre_polish_J_vol": 996.0519875855782
+ },
+ "step4_ramp": {
+  "status": "BLOCKED",
+  "rc": 0,
+  "ramp_results": "door2_ramp3_results.json",
+  "stages": [
+   {
+    "stage": 0,
+    "attempt": "seed",
+    "G": 0.0,
+    "nfev": 0,
+    "best_maxPDE": 0.0009875717213742353,
+    "axis_health": {
+     "f2_axis_col_max": 0.0011515537561172034,
+     "f1eqf2_bc_max": 0.0005540029267634018,
+     "kink_by_field": {
+      "F0": 1.691100305195162,
+      "F1": 0.5537806066580923,
+      "F2": 1.2649680084414823
+     },
+     "kink_metric": 1.691100305195162,
+     "kink_ring_i": 14,
+     "kink_ring_r": 2.735711070577703,
+     "clean": true
+    },
+    "verdict": "seed"
+   },
+   {
+    "stage": 1,
+    "attempt": "primary",
+    "G": 0.000702675,
+    "nfev": 25,
+    "best_maxPDE": 0.004487279020867224,
+    "axis_health": {
+     "f2_axis_col_max": 0.013511764861318127,
+     "f1eqf2_bc_max": 0.0033268080110361586,
+     "kink_by_field": {
+      "F0": 3.2476056457943376,
+      "F1": 3.394164682123125,
+      "F2": 3.258828227053443
+     },
+     "kink_metric": 3.394164682123125,
+     "kink_ring_i": 14,
+     "kink_ring_r": 2.735711070577703,
+     "clean": true
+    },
+    "stop_reason": "target_stop",
+    "verdict": "advance"
+   },
+   {
+    "stage": 2,
+    "attempt": "primary",
+    "G": 0.00140535,
+    "nfev": 1500,
+    "best_maxPDE": 0.0059593158450150134,
+    "axis_health": {
+     "f2_axis_col_max": 0.03238580062973278,
+     "f1eqf2_bc_max": 0.0052119116473250265,
+     "kink_by_field": {
+      "F0": 3.2224499675948874,
+      "F1": 3.4596058552636753,
+      "F2": 3.2273308937796203
+     },
+     "kink_metric": 3.4596058552636753,
+     "kink_ring_i": 14,
+     "kink_ring_r": 2.735711070577703,
+     "clean": false
+    },
+    "stop_reason": "solver_returned",
+    "verdict": "retry-halved"
+   },
+   {
+    "stage": 2,
+    "attempt": "midpoint",
+    "G": 0.0010540125000000002,
+    "nfev": 106,
+    "best_maxPDE": 0.004986626808736731,
+    "axis_health": {
+     "f2_axis_col_max": 0.01042690457955619,
+     "f1eqf2_bc_max": 0.0055030334211738224,
+     "kink_by_field": {
+      "F0": 3.233121186748639,
+      "F1": 3.4362928501525207,
+      "F2": 3.242914385924385
+     },
+     "kink_metric": 3.4362928501525207,
+     "kink_ring_i": 14,
+     "kink_ring_r": 2.735711070577703,
+     "clean": false
+    },
+    "stop_reason": "target_stop",
+    "verdict": "blocked-midpoint-failed"
+   }
+  ],
+  "final": null,
+  "blocked_reason": "stage 2 halved-step midpoint G=0.0010540 failed its gate (best=4.9866e-03)",
+  "converged_file": null,
+  "best_file": null
+ },
+ "step5_reads": {
+  "status": "NOT-RUN",
+  "reason": "no saved G_B state (ramp did not land); reads fail-closed"
+ }
+}

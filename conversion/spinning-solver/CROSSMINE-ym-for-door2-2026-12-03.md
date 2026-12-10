@@ -1,0 +1,100 @@
+# CROSS-MINE — Yang–Mills record mined for the Door-2 / Gate-2 spinning-conversion solver
+
+**Date:** Dec 3, 2026. **Rule:** Skyler's BOTH-TEAMS CROSS-SOLVE RULE (Dec 3, 2026) — the other team's record is mined before the stuck item is worked further, and the mining is recorded on both faces. (This memo is the STTAZ-side face; the parent session files the YM-side annotation.)
+**Stuck item (context only, no verdict on it is made here):** Gate-2 spinning-conversion solver, Einstein-house boson-star BVP, 2D axisymmetric (r, x = cos θ), 5 fields, in `fl-spin-build/` — axis-parity operator defect (fixed), seed-lineage near-axis kink, clean-continuation ramp stalling at G_B/4 with the axis column's E33 residual ≈ 4.1×10⁻² growing with G, axis-graded-mesh diagnostic in flight.
+**Scope of this memo:** desk work only. No compute was run, no existing file was edited, and nothing here judges the Door-2 solver or its residual wall.
+
+---
+
+## 1. What was searched
+
+| Corpus | Count / detail |
+|---|---|
+| `~/workspace/research/yang-mills/` (whole tree) | **889 files**: 171 `.md`, 159 `.py`, 128 `.json`, 137 `.jsonl`, 91 `.npz`, 25 `.ipynb`, plus logs/outputs |
+| Build packages inside it | **18 `*-build` dirs**: `fl493-build`, `ym04-build`, `ym10/10d/10f-build`, `ym11/11c/11e/11g/11i/11k/11l/11n/11p-build`, `ym13/13e/13f/13i-build` — GATE.md, QC, driver, cells and gate files read for each lineage |
+| Top-level design / results / diagnosis files | All ~165 non-harvest `.md` listed and keyword-screened; the solver-relevant ones read in full (YM-01a/01e results + design, YM-10 GATE/QC/results, YM-11c/11d/11f designs + results, YM-11j design, YM-13c addendum, YM-13j diagnosis, FL-493 v3/v4 build + results, YM-08 note) |
+| Analytic proof line | `PROOF-WORK-001`…`048` — keyword-screened; these are proof/scoping documents, not solver documents (see §3) |
+| YM material elsewhere under `~/workspace/research/` | 9 files in `sttaz-v2/`: `YANG-MILLS-PATH-2026-11-21.md`, `YANG-MILLS-STAGE-AB-START-2026-11-22.md`, `YANG-MILLS-STATUS-FOR-PHYSICS-2026-11-25.md`, `YM-W1/W2/W3/W6-*.md`, `EXCHANGE-with-yang-mills-2026-12-01.md`, `DIG-cross-team-ym-2026-12-02.md` (a prior cross-mine for other items; its hits were bath/time-grid anatomy, not BVP solver numerics) |
+
+Keyword screening (files matching, `.md`+`.py`, harvest copies excluded): continuation 36, residual 64, mesh 40, axis 42, parity 10, Newton 12, singular 7, "noise floor" 5 — and **Krylov 0, least_squares 0, homotopy 0, preconditioner 0, trust-region 0, "adaptive mesh" 0, nonuniform 0**.
+
+**Honest shape of the record, stated plainly:** the YM programme's solver numerics are thin in exactly the places Door-2 is stuck. Most of the YM record is (a) analytic proof work (PW-001–048), (b) 3D uniform-grid time evolution (leapfrog/RK4; YM-04, YM-10/11/13 science cells), and (c) a 1D radial BVP run through the *borrowed STTAZ* `branch_scan.solve_profile` (`solve_bvp`, tol 1e-8). There is exactly one genuinely axisymmetric BVP solver in the YM tree — and it is itself a vendored STTAZ file (T1 below), so part of this mine is circular by provenance: what the YM record adds there is *production validation and gate discipline around it*, not a new solver. The strongest genuine transfers are diagnostic and judging discipline (T5–T12), not new numerics.
+
+---
+
+## 2. Candidate transfers
+
+**T1 — Axis row replacement, never evaluate the singular term at the axis.**
+`yang-mills/ym10-build/fl564_axi.py` (vendored unmodified from STTAZ `fl564-build/`, sha256 recorded in `ym10-build/GATE.md`; same copy in `ym10d-build/`, `ym10f-build/`): at ρ=0 the (1/ρ)∂_ρ and M²/ρ² terms are never evaluated — for M=0 the axis row is replaced by the radial-limit stencil 4(f₁−f₀)/h², for M≥1 the axis is a Dirichlet row (f=0, regularity), BC rows are overwritten as identity rows in both residual and Jacobian, and z=0 parity is built into the stencil (even: doubled neighbour coefficient; odd: Dirichlet row).
+*Application to Door-2:* the same construction pattern at the x=±1 poles — replace the pole row with the parity/regularity limit row and overwrite it as an identity row in residual + Jacobian, rather than evaluating or regularising the 1/(1−x²) coefficient at the pole node.
+
+**T2 — Damped Newton with a direct sparse solve and a hard fail return.**
+Same file, `AxiSolver.solve()`: Newton with `scipy.sparse.linalg.splu` on the analytic Jacobian, backtracking line search (α halved up to 14 times, accept only on strict residual decrease), residual reported as RMS (‖F‖/√N), tol 1e-9, maxit 40, and a clean `(f, False, rms)` return on non-improvement — no silent partial success. This engine landed 11 m=1 members and reproduced FL-564 readouts at rel. ≤3.1×10⁻⁵ in the YM-10 gate (`ym10-build/GATE.md` G2/G3).
+*Application to Door-2:* a direct-sparse damped-Newton pass as a cross-check/rescue leg alongside the existing TRF/Krylov path — if both engines stall at the same axis column, the wall is in the discretised system, not the iterative solver; if they differ, it is solver-side.
+
+**T3 — Continuation as a guess chain from one known-good anchor, small fixed steps, fail-closed on first failure.**
+`yang-mills/ym01a_extend.py` + `RESULTS-ym01a-extension-2026-11-24.md`, and `SpinFamily.solve_at()` in `ym10-build/ym10_driver.py`: seed at a known-good anchor (ω=0.85), chain downward with `guess_sol` = previous solution, steps of 0.01 shrinking to 0.005 near the hard end; at the anchor itself four different guesses are tried in order (`guess_sph_factor`, `guess_ring` ρ₀=3.0/4.0/2.5) before declaring failure; any failed step breaks the chain — no skipping ahead and interpolating back.
+*Application to Door-2:* for the G_B ramp — anchor at a verified member, halve the step as the stall is approached rather than pushing the full step, try more than one seed shape at the anchor, and treat the first failed step as the datum (its location is the measurement), not as a gap to jump.
+
+**T4 — "Solver reach" is a distinct outcome from "no solution": BVP mesh-capacity failure mode.**
+`RESULTS-ym01a-extension-2026-11-24.md` §"Where it stopped": below ω=0.76 `solve_bvp` fails with *"maximum number of mesh nodes exceeded"* at both 0.01 and 0.005 continuation steps because the profile outgrows the R=20 box — filed as a bounded solver-reach statement, with the residue folded into an enlarged-box solver and an explicit instruction **not** to build a second enlarged-box solver on the YM side.
+*Application to Door-2:* keep "the discretised system as posed exceeds this mesh/solver's reach" as a separately fileable outcome from "the branch ends here" — a residual that grows with the coupling is consistent with the solution outgrowing the box/mesh, which is a box/mesh claim to test, not a branch claim.
+
+**T5 — One-variable-at-a-time diagnostic legs with pre-stated outcomes, and per-component residual decomposition.**
+`DESIGN-ym11c-g5-diagnostic-2026-11-30.md` + `RESULTS-ym11c-g5-diagnostic-2026-11-30.md`: when a gate failed with three variables confounded (dx, box, dt all changed at once), the follow-up was a cheap gate-only diagnostic with three legs — D1 halved dt alone, D2 the failing config with the energy printed in its three components (kinetic/gradient/potential) at every step, D3 resolution alone with the box held — each with outcomes stated in advance, fail-closed. D2's component split is what named the mechanism (a one-time kinetic-carried step, not a growth rate).
+*Application to Door-2:* decompose the axis column's E33 residual per field and per term (which term of which equation carries the 4.1×10⁻², and whether it steps or grows with G), and run the G / mesh-grading / seed legs one variable at a time with the expected signature of each written down before the run.
+
+**T6 — Check that the *diagnostic* operator is the *solve* operator before trusting an edge residual.**
+`DESIGN-ym11f-bath-rebuild-2026-11-30.md` §1 Carrier A: YM-11's gated "energy drift" was substantially manufactured because the diagnostic energy used central differences (`np.gradient`, symbol sin²(k·dx)/dx²) while the evolution used the 3-point Laplacian (forward-difference symbol (4/dx²)sin²(k·dx/2)) — a priced ≈2–4% oscillation sitting inside a 1% bar. The fix was to gate on the quantity the operator actually conserves (the summation-by-parts E_evol) and demote the other read to a diagnostic. Companion lesson, `RESULTS-ym11e-regate-2026-11-30.md` / YM-11d: a per-mode-exact repair that left the failure essentially intact (+2.88% vs +2.86%) was **rejected and not stacked on** — the design's own rule was no second repair on top of a falsified one.
+*Application to Door-2:* verify the E33 axis residual is assembled with the identical stencil/operator as the solve rows at the axis (a post-hoc residual evaluated with a different differencing at the pole can manufacture exactly a localised, coupling-growing wall); and if a repair leaves the wall unchanged in size, that is the repair falsified — do not stack a second one on it.
+
+**T7 — Build the seed/test field in a basis that satisfies the boundary condition identically.**
+`DESIGN-ym11f-bath-rebuild-2026-11-30.md` §2 (the EB rebuild): instead of imposing the BC on a convenient basis, the initial field was rebuilt in the box's own Dirichlet sine eigenfunctions, which are *exact* eigenfunctions of the driver's discrete Laplacian with known discrete eigenvalues — on-shell and BC-satisfying by construction, no per-mode correction needed.
+*Application to Door-2:* the analogue for the axis is a seed (and any test/perturbation field) expanded in functions that carry the required pole parity identically — e.g. with the (1−x²) behaviour factored in — so parity is a property of the basis, not a row imposed on a seed that violates it.
+
+**T8 — A read that flips sign/magnitude between two meshes is UNRESOLVED, not averaged.**
+`RESULTS-ym10d-science-2026-11-30.md` §3: coarse pairs read +0.97/+1.11, fine pairs −1.00/−0.75; the mean (+0.08) sat inside the no-difference band, but the verdict filed was UNRESOLVED (measurements only) because the sign split cleanly by resolution — "their mean near zero is cancellation, not equivalence." Same discipline in `DESIGN-ym11c-…` §1: a drift that flipped sign between grids (−0.51% coarse vs +2.86% production) was grounds to **reject re-pricing the tolerance**, since a physical mechanism cannot flip sign under refinement.
+*Application to Door-2:* a partially-converged axis state is judged only on a read that is stable across the two meshes in hand; if the graded-mesh diagnostic flips the axis residual's behaviour, the state files as measurements-only and the flip itself is the finding to price next.
+
+**T9 — Price the statistic's own noise before freezing any bar on it; freeze on a stated domain only.**
+`DESIGN-ym01e-wronskian-pricing-2026-11-25.md` + `RESULTS-ym01e-wronskian-calibration-2026-11-25.md`: the bar formula was stated but deliberately **not frozen** until a calibration measured the statistic's own noise (two resolutions + profile perturbations at ≥5 branch points; σ = largest spread); the bar then froze as ≥10σ on the statistic and ≥5σ on the derived bound, **only on ω∈[0.80, 0.99]** — the strip where the bound was weak (ω∈[0.76, 0.79]) stayed measurements-only even though the direct signal there was largest. `NOTE-ym08-c3-floor-statistic-2026-11-25.md` §3 is the same practice: per-point bar priced from the h=0.05 vs h=0.10 root agreement (≲10⁻³ off the fold, worse at collisions).
+*Application to Door-2:* before the 4.1×10⁻² axis residual is judged against any threshold, measure that residual statistic's own floor — same state re-read on two meshes plus a seed perturbation — and let any bar live only on the (G, mesh) domain where that calibration was actually run.
+
+**T10 — Judge closure by a partition identity that closes by construction; demote shell/edge fluxes to diagnostics.**
+`ADDENDUM-ym13c-pricing-2026-11-30.md` §§1–3 and `DESIGN-ym11j-flux-ledger-repair-2026-12-01.md` (Form V): YM-13's closure only became trustworthy when the overlapping shell-flux channels were replaced by a disjoint, exhaustive spatial partition whose sum reproduces the total exactly (|partition − E| ≤ 5.7×10⁻¹³ per sample, independent of shell placement); cumulative shell fluxes were demoted to diagnostics, never gate inputs.
+*Application to Door-2:* as a companion convergence read beside the max-residual, use a global identity that closes by the discretisation's own algebra (e.g. a summed/weighted residual or conserved-quantity ledger over the whole (r, x) grid) — a single edge column's max is the analogue of the shell flux: the most placement-sensitive read available, and the worst thing to gate on alone.
+
+**T11 — Compare only at coincident nodes/times; non-coincident comparison manufactures failures.**
+`DIAGNOSIS-ym13j-cant-separate-2026-12-02.md` §1: filed reproducibility failures dissolved when the ledgers were compared at genuinely common samples — agreement was exactly 0.0 at every common point; the "failures" were a judge comparing samples 0.48–0.84 time units apart on a grid whose cadence never lands on the checkpoint time.
+*Application to Door-2:* when residuals are compared across G steps or across the graded/ungraded meshes, compare at coincident (r, x) nodes (or a stated interpolation) — a near-axis kink or wall seen only in a non-coincident comparison is a comparison artefact until shown otherwise.
+
+**T12 — Any parameter tied to the mesh scale must be rescaled when the mesh is refined, and the gate must exercise the refined configuration.**
+`BUILD-FL493-V4-FIX-2026-11-22.md` D1: the refined arm (dz=0.05) NaN'd at *every* physical k because the frozen dt=0.05 put dt·k_max = π past RK4's imaginary-axis limit (≈2.828), while the base grid sat at 1.571; the fix scaled dt with dz (`DT_eff = min(DT, DT·dz/0.1)`) and the gate was extended to run the refined configuration itself.
+*Application to Door-2:* on the axis-graded mesh, audit every solver parameter that implicitly encodes the old mesh scale (step sizes, damping/regularisation weights, tolerances normalised per node) for the dimensionless product it forms with the new smallest spacing — a parameter that was safe on the uniform mesh can be past its stability/conditioning limit only in the refined axis column.
+
+**T13 — (Minor) Cell-centre flooring for an integrable singularity.**
+`yang-mills/ym24h_check.py`, `continuum_I()`: the log-singular kernel is evaluated with `r = max(r, h·0.5)` — "log singularity integrable; cell-centre regularisation" — and the result is checked across h=0.04/0.02 and against the lattice values rather than trusted at one h.
+*Application to Door-2:* only as a priced diagnostic device — if a pole-adjacent integral/readout must be evaluated, floor the singular factor at half a local cell width and report the read at two floorings; it is not a solve-row treatment (that is T1).
+
+**T14 — A linearised/identity calibration leg at the production mesh, pre-stated and fail-closed, before the nonlinear gate.**
+`DESIGN-ym11f-bath-rebuild-2026-11-30.md` §4 (CAL-1: potential frozen at its linear part, drift pre-priced at <0.1%, construction rejected outright if it steps ≥0.3% "where it should be exact") and `ym10-build/GATE.md` G1–G3 (the package gate first reproduces known members of both families at full fidelity before any new cell runs).
+*Application to Door-2:* a G=0 (or linearised) identity leg on the *graded production* mesh with a pre-stated tight drift/residual price, run before the ramp — if the axis wall is already present where the answer is known, it is priced as an instrument floor (feeding T9) before any coupled state is judged.
+
+---
+
+## 3. Explicit nulls — categories where nothing transfers
+
+- **Krylov / iterative linear solvers — NULL.** Zero files in the YM record mention Krylov, a preconditioner, `least_squares`, trust-region/TRF, or `trust-constr`. YM's only Newton is direct (`splu`, T2); its other engines are `solve_bvp` collocation (borrowed), leapfrog and RK4 evolution, and bisection on Q(ω). The YM record has **no Krylov-rescue, preconditioning, or TRF failure-mode experience to transfer** — Door-2's Krylov behaviour has no counterpart on that side.
+- **Homotopy — NULL.** Zero mentions. YM's continuation is plain parameter stepping with guess chaining (T3); there is no pseudo-arclength, no fold-following, and no homotopy in the record. (The fold itself is treated only analytically: `SUBATOMIC-KNOWLEDGE-PACK-2026-11-24.md` notes the fold as a named singular point for continuation write-ups, citing Comech–Pelinovsky — a caution, not a method.)
+- **Mesh grading — NULL.** No graded, stretched, nonuniform, or adaptive mesh exists anywhere in the YM record; every grid is uniform (dx = 0.45/0.30/0.20, h = 0.1/0.05). The 8 "graded" keyword hits are unrelated (grading papers, "stretched-exponential", "non-uniform in a"). YM's only responses to a mesh that cannot hold the solution are a bigger box / more nodes (T4) and a second resolution for judging (T8/T9). **The axis-graded-mesh diagnostic now in flight has no YM precedent.**
+- **Gauge or coordinate regularisation of a singularity — NULL (with one partial exception).** No solver code in the YM tree performs a gauge fixing or a coordinate transformation to remove a singular coefficient; "gauge" appears only in the analytic Clay/OS-axiom context. There is **no treatment of a Legendre-type 1/(1−x²) pole factor anywhere** — the YM axis is a cylindrical ρ=0 axis, handled only by T1's row replacement, and the only other singularity regularisation is T13's integral flooring. Nothing transfers on compactified coordinates, pole-factored variables as a *solver* device, or (r, x) reformulation.
+- **Edge-localised BVP residuals — NULL as such.** No YM BVP run reports a residual wall localised at a coordinate edge. The nearest neighbours, for the record: Dirichlet-edge energy loss named as a known risk in `ym11-build/GATE.md` (bath waves reaching the boundary), the truncation-sensitive branch endpoints in `RESULTS-ym01e-…` (identity slack worst, 18%, at ω=0.76 — a box-truncation effect on a readout, not a solve residual), and T6's diagnostic-operator mismatch, which is an evolution-code lesson applied here by analogy.
+- **Boundary-condition parity at a coordinate singularity — PARTIAL, not a full transfer.** Parity in the YM record is the z=0 meridional parity of T1 (even/odd stencil rows) and analytic channel parity elsewhere; there is no YM experience with parity conditions *at a singular pole of the coordinate system itself*, and no YM record of a parity operator defect like the one Door-2 found and fixed. T1/T7 are the only parity-adjacent items, and both come from the meridional plane, not a pole.
+
+---
+
+## 4. Bottom line
+
+The YM record is **thin on BVP solver numerics and rich on instrument discipline**. It offers Door-2: one proven axis-row/Newton construction (T1–T2, STTAZ-origin, YM-validated), a disciplined continuation practice (T3–T4), and a well-developed kit for *diagnosing and judging* a localised, grid-sensitive failure without fooling itself — split the confounded variables (T5), distrust a diagnostic that uses a different operator than the solve (T6), build BCs into the basis (T7), refuse to average away a resolution flip (T8), price the statistic's own noise before barring it (T9), gate on identities that close by construction (T10), compare only at coincident points (T11), rescale mesh-tied parameters on refinement (T12), and calibrate linearly at the production mesh first (T14). On Krylov/TRF rescue, homotopy, mesh grading, and pole-coordinate regularisation it offers **nothing** — those nulls are evidenced by the search counts in §1, and under the cross-solve rule an evidenced null is the finding for those categories.
+
+*Filed Dec 3, 2026, STTAZ project folder (`fl-spin-build/`), per the BOTH-TEAMS CROSS-SOLVE RULE. Desk work only; no compute run; no existing file edited; no verdict on the Door-2 solver expressed or implied.*

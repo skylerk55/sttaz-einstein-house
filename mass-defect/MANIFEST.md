@@ -1,7 +1,7 @@
 # MANIFEST — mass-defect
 
 **Paper:** A signed mass defect for matter hosting a density-coupled scalar level in Einstein's equations: a fenced, testable prediction
-**DOI:** 10.5281/zenodo.24798426
+**DOI:** 10.5281/zenodo.24798425
 **Producing work:** FL-675 (ECF-T coupling + Stage B reduction gate) and FL-676 (Stage C level cells), verdict VB-R303.
 **Staged:** Dec 3, 2026. Staging only — nothing pushed to GitHub.
 

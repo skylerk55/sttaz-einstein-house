@@ -1,7 +1,7 @@
 # MANIFEST — galaxy-bundle
 
 **Paper:** A sextic scalar family in Einstein's equations, measured against 147 SPARC galaxies…
-**DOI:** 10.5281/zenodo.24798464
+**DOI:** 10.5281/zenodo.24798463
 **Producing work:** FL-682 Stage 1 (SPARC population fits, VB-R311), FL-668-S (dilute branch + anchor fit, VB-R308), FL-679 (whole halo, VB-R309).
 **Staged:** Dec 3, 2026. Staging only — nothing pushed to GitHub.
 **Data fence:** no SPARC galaxy data catalogues staged. The fit codes read SPARC data from `fl-galaxy-rotation-build/data/` in the original tree; that data is NOT included here.

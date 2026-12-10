@@ -1,7 +1,7 @@
 # MANIFEST — Conversion paper (staged for GitHub push; NOT pushed)
 
 **Title:** Conversion of a Sextic-Potential Complex Scalar Field into Einstein's Equations: Anchored Solutions, Benchmark Results, and Judged Follow-On Tests
-**DOI:** 10.5281/zenodo.24692910 (Nov 30, 2026)
+**DOI:** 10.5281/zenodo.24692909 (Nov 30, 2026)
 **Staged:** 2026-12-03. Staging only — nothing has been pushed to GitHub.
 
 **Manuscript location (not staged):**
